@@ -1,0 +1,46 @@
+receivers:
+
+  fileage:
+    collection_interval: 5s
+    initial_delay: 1s
+    metrics:
+      file.age:
+        enabled: true
+    resource_attributes:
+      file.name:
+        enabled: true
+      file.path:
+        enabled: true
+
+    targets:
+      - directory: "/tmp/"
+        regex_pattern: "fake.log"
+        age_minutes: 1
+      - directory: "/tmp/"
+        regex_pattern: "fake2.log"
+        age_minutes: 1
+        tags:
+          tag20: "value20"
+          tag21: "value21"
+      - directory: "/tmp/"
+        regex_pattern: "fake3.log"
+        age_minutes: 1
+        tags:
+          tag30: "value30"
+          tag31: "value31"
+          tag32: "value32"
+
+
+processors:
+  nop:
+
+exporters:
+  nop:
+
+
+service:
+  pipelines:
+    metrics:
+      receivers: [ fileage ]
+      processors: [ nop ]
+      exporters: [ nop ]

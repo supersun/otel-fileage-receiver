@@ -1,0 +1,26 @@
+type: fileage
+
+status:
+  class: receiver
+  stability:
+    beta: [ metrics ]
+  distributions: [ contrib ]
+
+
+attributes:
+  file.name:
+    description: The name of the file
+  file.dir:
+    description: The directory the file is in
+  file.regex_pattern:
+    description: Pattern used to match file
+  file.age_minutes:
+    description: Age threshold in minutes
+
+metrics:
+  file.age:
+    description: Age of files in seconds, only non-zero if file is older than configured age_minutes
+    unit: s
+    gauge:
+      value_type: double
+    attributes: [ file.name, file.dir, file.regex_pattern, file.age_minutes ]
